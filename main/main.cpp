@@ -21,7 +21,7 @@
 static const char* TAG = "projeto";
 
 // Botões
-static bool btn_local_last = false;
+static bool btn_locale_last = false;
 static bool btn_on_off_last = false;
 
 struct LeituraSensor {
@@ -112,10 +112,10 @@ extern "C" void app_main() {
             leitura_atual = nova_leitura;
 
         // Leitura dos Botões
-        const bool btn_local_cur = !gpio_get_level(PIN_BTN_LOCAL);
+        const bool btn_locale_cur = !gpio_get_level(PIN_BTN_LOCALE);
         const bool btn_on_off_cur = !gpio_get_level(PIN_BTN_ON_OFF);
 
-        if (btn_local_cur && !btn_local_last)
+        if (btn_locale_cur && !btn_locale_last)
             display.alternar_modo();
 
         if (btn_on_off_cur && !btn_on_off_last) {
@@ -132,7 +132,7 @@ extern "C" void app_main() {
             esp_deep_sleep_start();
         }
         
-        btn_local_last = btn_local_cur;
+        btn_locale_last = btn_locale_cur;
         btn_on_off_last = btn_on_off_cur;
 
         // Display
