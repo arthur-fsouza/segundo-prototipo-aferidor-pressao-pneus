@@ -43,7 +43,6 @@ LCD_ST7789::LCD_ST7789() {
         .data7_io_num = -1,
         .data_io_default_level = false,
         .max_transfer_sz = WIDTH * 40 * sizeof(uint16_t),
-        .dma_burst_size = 0,
         .flags = SPICOMMON_BUSFLAG_MASTER |
                  SPICOMMON_BUSFLAG_MOSI |
                  SPICOMMON_BUSFLAG_SCLK,
