@@ -32,7 +32,7 @@ static QueueHandle_t fila_leituras = nullptr;
 
 static void inicializar_botoes() {
     constexpr gpio_config_t btn_cfg{
-        .pin_bit_mask = (1ULL << PIN_BTN_LOCAL) | (1ULL << PIN_BTN_ON_OFF),
+        .pin_bit_mask = (1ULL << PIN_BTN_LOCALE) | (1ULL << PIN_BTN_ON_OFF),
         .mode = GPIO_MODE_INPUT,
         .pull_up_en = GPIO_PULLUP_ENABLE,
         .pull_down_en = GPIO_PULLDOWN_DISABLE,
