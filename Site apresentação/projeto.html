@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto</title>
+<link rel="stylesheet" href="complementos.css" type="text/css">
+
+</head>
+<body>
+
+
+<!-- Explicação inicial -->
+    <div class="flexbox-col">
+        <h1>Nosso Projeto</h1>
+        <p>O projeto consiste em um sistema que utiliza do microcontrolador ESP32 e um sensor de pressão manométrico 
+            para aferir a pressão de pneus de um carro de forma precisa para a sua calibração. Os dados de pressão e 
+            temperatura interna do pneu serão mostrados através de uma tela LCD, que também indicará se aquele nível 
+            está bom ou ruim em relação a um pneu veicular. Além disso, contará com um botão para controle 
+            do usuário sobre o formato que será exibido os dados, além de um botão para ligar e desligar o dispositivo. </p>
+
+
+    <h2>Software</h2>
+    <h3>Softwares Utilizados para programação</h3>
+        <div class="fotos">
+            <figure>
+                <img src="imagens/C++.webp" width="20%" alt="C++" >
+                <figcaption>C++</figcaption>
+            </figure>
+            <figure>
+                <img src="imagens/espidf.png" width="20%" alt="ESP-IDF" >
+                <figcaption>ESP-IDF</figcaption>
+            </figure>
+            <figure>
+                <img src="imagens/LGVL.png" width="20%" alt="LVGL" >
+                <figcaption>LVGL</figcaption>
+            </figure>
+            <figure>
+                <img src="imagens/vscode.webp" width="20%" alt="VS Code" >
+                <figcaption>VS Code</figcaption>
+            </figure>
+        </div>  
+           <a href="https://github.com/arthur-fsouza/segundo-prototipo-aferidor-pressao-pneus/tree/6.1.1/main" class="btn-home" target="_blank">Código</a>
+        <hr>
+        <br><br>
+
+        <h2>Hardware</h2>
+        <h3>O protótipo fisico atual</h3>
+        <div class="fotos-prototipo">
+            <img src="imagens/imagem projeto 1.jpeg" width="30%" alt="Prototipo montado" >
+            <img src="imagens/imagem projeto 2.jpg" width="30%" alt="Prototipo montado" >
+            <img src="imagens/Imagem projeto 3.jpg" width="30%" alt="Prototipo montado" >
+        </div>
+        <br><br>
+
+        <h3>Componentes Principais</h3>
+        <div class="fotos">
+            <figure>
+                <img src="imagens/esp32.webp" width="20%" alt="ESP32" >
+                <figcaption>ESP32</figcaption>
+            </figure>
+            <figure>
+                <img src="imagens/SMP3011.jpg" width="20%" alt="SMP3011" >
+                <figcaption>SMP3011</figcaption>
+            </figure>
+            <figure>
+                <img src="imagens/st7789.webp" width="20%" alt="LCD" >
+                <figcaption>LCD st7789 </figcaption>
+            </figure>
+            <figure>
+                <img src="imagens/push button.webp" width="20%" alt="Botão" >
+                <figcaption>Push Button</figcaption>
+            </figure>
+        </div>  
+        
+        <hr>
+        <br><br>
+
+
+
+    <h2>Documentação e funcionalidades</h2>
+<!-- chama os requisitos funcionais -->       
+    <h3>Requisitos Funcionais</h3>   
+        <div id="lista-requisitos"></div>
+        <script src="Rf.js"></script>
+<p>OBS: Esses são apenas alguns requisitos que achamos importantes!!! Mais requisitos disponiveis no documento oficial.</p>
+        
+    <br><br>
+
+<!-- Grade com os modos  -->
+        <h3>Modos de Região</h3>
+        <div class="grade">
+            <div class="caixa-grade">
+                <h3>Modo Norte Americano</h3>
+                    <img src="imagens/USA.jpeg" width="75%%" title="Foto: Modo Norte Americano"/>
+                        <details>
+                                <summary>Explicação</summary>
+                                <p>
+                                Neste modo o sistema devera converter os dados do SMP3011 para pressão em BAR e 
+                                temperatura em graus Fahrenheit (°F), e alterar a linguagem do LCD para inglês.
+                                </p>
+                        </details>
+            </div>
+
+            <div class="caixa-grade">
+                <h3>Modo Latam</h3>
+                <img src="imagens/LATAM.jpeg" width="60%" title="Foto: Modo Latam"/>
+                    <details>
+                    <summary>Explicação</summary>
+                            <p>
+                            Neste modo o sistema devera converter os dados do SMP3011 para pressão em PSI e 
+                            temperatura em graus Celsius (°C), e alterar a linguagem do LCD para português. 
+                            </p>
+                    </details>
+            </div>
+
+            <div class="caixa-grade">
+                <h3>Modo Europeu</h3>
+                <img src="imagens/EURO.jpeg" width="75%" title="Foto: Modo Europeu"/>
+                <details>
+                    <summary>Explicação</summary>
+                    <p>
+                        Neste modo o sistema devera converter os dados do SMP3011 para pressão em BAR e 
+                        temperatura em graus Celsius (°C), e alterar a linguagem do LCD para inglês. 
+                    </p>
+                </details>
+            </div>
+        </div>
+
+        <br><br>
+</div>
+
+ <!-- Botão Voltar -->  
+    <center> 
+        <a href="index.html" class="btn-home"> ⬅ Voltar ao inicio</a>
+        &nbsp;&nbsp;&nbsp;
+        <a href="melhorias.html" class="btn-home">Ir para Melhorias ➡</a>
+    </center> 
+
+
+</body>
+</html>
