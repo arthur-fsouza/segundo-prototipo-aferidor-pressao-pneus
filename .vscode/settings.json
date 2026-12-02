@@ -23,7 +23,7 @@
     "board/esp32-wrover-kit-3.3v.cfg"
   ],
   "idf.port": "COM6",
-  "idf.currentSetup": "/home/thurzin/.espressif/v6.0.1/esp-idf",
+  "idf.currentSetup": "E:\\espressif ide\\.espressif\\v5.3.5\\esp-idf",
   "idf.customExtraVars": {
     "IDF_TARGET": "esp32"
   },

@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/*Achei um site com varios exemplos ja prontos de CSS e tambem fui pegando de outros sites mais simples, para deixar o site mais visualmente agradável*/
+/*Um exemplo: https://www.tabnews.com.br/Tr1cksy/top-15-sites-que-todo-usuario-de-css-precisa*/
+/* Tambem tem alguns que foram a IA que me ajudou, estão todos anotados */
+
+body{background: #090E13;
+background: linear-gradient(90deg, rgba(9, 14, 19, 1) 0%, rgb(11, 11, 37) 35%, rgb(0, 0, 0) 100%);
+}
+
+h1, h2, h3 {
+    color: #EAEFF8;
+    font-family: 'Inter', Arial, sans-serif;
+    text-align: center;
+}
+
+
+    h1 {
+    color: #EAEFF8;
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-align: center;
+    margin: 10px 0 25px 0;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #D4AF37; 
+}
+
+
+h2 {
+    color: #5B9BD5;
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-align: center;
+    margin: 35px 0 6px 0;
+    display: inline-block;
+    padding: 6px 20px;
+    background-color: rgba(91, 155, 213, 0.1); 
+    border-radius: 6px;
+}
+
+h3 {
+    color: #CBD5E1;
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-align: center;
+    margin: 18px auto 20px auto;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #344254;
+    width: fit-content;
+}
+
+hr{color: #8b949e; width: 85%; max-width: 1100px; border: none; border-top: 1px solid #EAEFF8; margin: 25px auto;
+}
+
+  p{font-size: 18px; color:#EAEFF8; font-family: Arial, Helvetica, sans-serif;
+}
+
+ul {text-align: left; padding-left: 20px;
+}
+
+li{color: #EAEFF8; font-size: 18px; font-family: Arial, Helvetica, sans-serif; margin-bottom: 12px; line-height: 1.5;
+}
+
+strong {color:#D4AF37;}
+
+details{color: lightblue;}
+
+
+/*cores para links*/
+a:link{color:#9B111E}
+a:visited{color:grey;}
+a:hover{color: lightblue;}
+a:active{color: gold;}
+a{text-decoration: none;}
+
+/*deixar os elementos centralizados*/
+.flexbox-col {display: flex; flex-direction: column; justify-content: center; align-items: center;
+}
+
+/*feito com ajuda da IA*/
+.flexbox-col > p{
+    max-width: 850px;
+    width: 88%;
+    text-align: center;
+    line-height: 1.7;
+    background-color: #151a21;
+    border-left: 3px solid #5B9BD5;
+    padding: 18px 24px;
+    border-radius: 8px;
+    margin: 15px auto 30px auto;
+}
+
+/*criação de grids*/
+.grade {display: flex; gap: 20px; justify-content: space-between; margin-top: 20px;}
+        .caixa-grade {
+            background-color: #151a21;
+            border: 1px solid #5B9BD5;;
+            border-radius: 6px;
+            padding: 20px;
+            flex: 1;
+            text-align: center;
+        }
+        .caixa-grade h3 {
+            color:#5B9BD5;
+            margin-top: 0;
+            font-size: 1.1rem;
+        }
+        .caixa-grade p {
+            font-size: 0.95rem;
+            color: #c5d0e2;
+            margin-bottom: 0;
+            line-height: 1.5;
+        }
+
+
+/* Botoes de link mais bonitos*/
+.btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #151a21;
+    color: #9B111E; 
+    border: 2px solid #5B9BD5;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease; 
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+}
+/* Efeito quando o mouse passa por cima do botão */
+.btn-home:hover {
+    background-color: #9B111E; 
+    color: #EAEFF8; 
+    border-color: #9B111E;
+    box-shadow: 0 0 15px rgba(155, 17, 30, 0.6);
+    transform: translateY(-2px); 
+}
+/* Efeito para a seta dentro do botão */
+.btn-home:hover .arrow {
+    transform: translateX(-4px);
+    transition: transform 0.3s ease;
+}
+.arrow {
+    transition: transform 0.3s ease;
+}
+
+/*Criaçao das tabelas de requisitos (Pedi ajuda da IA, não sabia como fazer/não achei exemplos na internet) */
+.tabela-requisito th,
+.tabela-requisito td {
+    border: 1px solid #4E5D66;
+    padding: 12px 15px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.tabela-requisito th {
+    background-color: #344254;
+    font-weight: bold;
+    width: 18%;
+}
+
+.tabela-requisito td {
+    background-color: #151a21;
+    width: 32%;
+    line-height: 1.5;
+}
+
+
+/* deixa a tabela de requisitos uma do lado da outra de 2 em 2 */
+#lista-requisitos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 24px;                              
+    width: 92%;
+    max-width: 1400px;
+    margin: 25px auto;
+    align-items: stretch;                   
+}
+
+.tabela-requisito {
+    width: 100%;                            
+    margin: 0;                              
+    border-collapse: collapse;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #EAEFF8;
+    font-size: 15px;
+}
+
+/* ajustes no video, para o prototipo */
+video {
+    background-color: #1E2530;
+    border-radius: 10px;
+}
+
+/* Deixa a parte das fotos alinhada e espaçada */
+.fotos {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px;
+    width: 92%;
+    max-width: 1200px;
+    margin: 25px auto;
+}
+.fotos img {
+    width: 100%;
+    height: 240px;
+    object-fit: contain;
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+/* Ajustes nos elementos de legenda das fotos (Pedi ajuda da IA, não sabia como fazer/não achei exemplos na internet) */
+.fotos figure {
+    width: 22%;
+    margin: 0;
+    text-align: center;
+}
+
+.fotos figcaption {
+    color: #EAEFF8;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.fotos-prototipo {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px;
+    width: 92%;
+    max-width: 1500px;
+    margin: 25px auto;
+    border-radius: 8px;
+}
+
+
+/* Ajustes no rodape */
+.rodape-creditos {
+    text-align: center;
+    margin-top: 35px;
+    padding-top: 20px;
+    color: #94A3B8;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.rodape-creditos strong {
+    color: #EAEFF8;
+}
+
+.rodape-creditos a {
+    color: #5B9BD5;
+    text-decoration: none;
+}
+
+.rodape-creditos a:hover {
+    text-decoration: underline;
+}
