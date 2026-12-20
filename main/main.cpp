@@ -14,6 +14,7 @@
 
 #include "misc/lv_timer.h"
 
+#include "faixa_pressao.hpp"
 #include "lcd_st7789.hpp"
 #include "smp_3011.hpp"
 #include "pinos.hpp"
@@ -40,6 +41,24 @@ static void inicializar_botoes() {
     };
 
     ESP_ERROR_CHECK(gpio_config(&btn_cfg));
+}
+
+static void inicializar_buzzer() {
+    constexpr gpio_config_t buzzer_cfg{
+        .pin_bit_mask = 1ULL << PIN_BUZZER,
+        .mode = GPIO_MODE_OUTPUT,
+        .pull_up_en = GPIO_PULLUP_DISABLE,
+        .pull_down_en = GPIO_PULLDOWN_DISABLE,
+        .intr_type = GPIO_INTR_DISABLE
+    };
+
+    ESP_ERROR_CHECK(gpio_config(&buzzer_cfg));
+    ESP_ERROR_CHECK(gpio_set_level(PIN_BUZZER, 0));
+}
+
+static void atualizar_buzzer(float pressao_psi) {
+    const bool pressao_ruim = classificar_pressao(pressao_psi) == FaixaPressao::Ruim;
+    ESP_ERROR_CHECK(gpio_set_level(PIN_BUZZER, pressao_ruim ? 1 : 0));
 }
 
 static void tarefa_leitura_sensor(void* argumento) {
@@ -95,6 +114,8 @@ extern "C" void app_main() {
 
     inicializar_botoes();
     btn_on_off_last = !gpio_get_level(PIN_BTN_ON_OFF);
+    
+    inicializar_buzzer();
 
     //=== Tarefas Assíncronas do FreeRTOS ===//
     fila_leituras = xQueueCreate(1, sizeof(LeituraSensor));
@@ -138,6 +159,7 @@ extern "C" void app_main() {
         // Display
         display.definir_leituras(leitura_atual.pressao_psi, leitura_atual.temperatura_c);
         display.atualizar_painel();
+        atualizar_buzzer(leitura_atual.pressao_psi);
 
         uint32_t espera_ms = lv_timer_handler();
         vTaskDelay(pdMS_TO_TICKS(espera_ms > 10 ? 10 : espera_ms));

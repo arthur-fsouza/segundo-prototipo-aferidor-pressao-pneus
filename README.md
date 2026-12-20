@@ -68,5 +68,6 @@ Os pinos utilizados são:
 - **5**: CS
 - **12**: Botão de local
 - **13**: Botões de ON/OFF
+- **14**: Buzzer
 
 Caso o usuário deseje mudar quais pinos serão utilizados, é necessário modificar o arquivo `main/pinos.hpp`.

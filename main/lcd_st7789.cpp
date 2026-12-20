@@ -1,3 +1,4 @@
+#include "faixa_pressao.hpp"
 #include "lcd_st7789.hpp"
 
 #include "esp_err.h"
@@ -219,11 +220,12 @@ void LCD_ST7789::atualizar_painel() {
     const char *texto_status = em_ingles ? "Bad" : "Ruim";
     lv_color_t cor_status = lv_color_hex(0xEF4444); // Vermelho
 
-    if (pressao_ >= 28.0F && pressao_ <= 36.0F) {
+    const FaixaPressao faixa_pressao = classificar_pressao(pressao_);
+
+    if (faixa_pressao == FaixaPressao::Boa) {
         texto_status = em_ingles ? "Good" : "Boa";
         cor_status = lv_color_hex(0x2ED573); // Verde
-    } else if ((pressao_ >= 22.0F && pressao_ < 28.0F) ||
-               (pressao_ > 36.0F && pressao_ <= 42.0F)) {
+    } else if (faixa_pressao == FaixaPressao::Alerta) {
         texto_status = em_ingles ? "Warning" : "Alerta";
         cor_status = lv_color_hex(0xFACC34); // Amarelo
     }
