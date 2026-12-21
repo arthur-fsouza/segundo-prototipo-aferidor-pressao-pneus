@@ -112,7 +112,7 @@ extern "C" void app_main() {
             leitura_atual = nova_leitura;
 
         // Leitura dos Botões
-        const bool btn_local_cur = !gpio_get_level(PIN_BTN_LOCAL);
+        const bool btn_local_cur = !gpio_get_level(PIN_BTN_LOCALE);
         const bool btn_on_off_cur = !gpio_get_level(PIN_BTN_ON_OFF);
 
         if (btn_local_cur && !btn_local_last)

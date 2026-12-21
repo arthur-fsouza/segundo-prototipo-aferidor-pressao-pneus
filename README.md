@@ -40,7 +40,7 @@ Temos apenas o protótipo para o encapsulamento dos dispositivos. Porém, ele co
 
 ### Software
 
-O software é feito em C++ utilizando do ESP-IDF v6.1.1.
+O software é feito em C++ utilizando o ESP-IDF versão 6.0.1 para cima.
 Fomos recomendados a usar uma versão anterior do ESP-IDF, porém decidimos utilizar a mais recente por conta da praticidade para se instalar na máquina dos integrantes.
 
 Utilizamos o **LVGL** como componente externo. Essa biblioteca é responsável pela parte visual, gerindo a interface do usuário no LCD.
@@ -49,8 +49,8 @@ Sobre o desligamento e ligamento, o sistema faz uso da funcionalidade de *deep s
 
 ## Compilação e Execução
 
-Para compilar o projeto, é necessário utilizar o **ESP-IDF** e suas devidas dependências. Recomendamos a versão `6.1.1` em que foi feita o projeto.
-*Testamos na versão 6.0.1, porém não funcionou. Por conta disso, não recomendados tentar compilar com versões anteriores.*
+Para compilar o projeto, é necessário utilizar o **ESP-IDF** e suas devidas dependências. Recomendamos a versão `>=6.0.1` em que foi feita o projeto.
+*Testamos apenas nas versões 6.0.1 e 6.1.1, portanto não há garantia de que outras versões irão funcionar.*
 É apenas necessário conectar seu ESP32 ao computador/máquina com ESP-IDF e fazer a build e flash do programa.
 
 Para montagem, utilizamos um **ESP32**. Utilizamos um ESP32 comum (no ESP-IDF, nomeado como apenas `esp32`).
