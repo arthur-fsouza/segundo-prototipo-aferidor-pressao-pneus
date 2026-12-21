@@ -1,12 +1,14 @@
 #include "faixa_pressao.hpp"
 #include "lcd_st7789.hpp"
 
+#include "driver/gpio.h"
+
 #include "esp_err.h"
 #include "esp_heap_caps.h"
+#include "esp_idf_version.h"
 #include "esp_lcd_panel_dev.h"
 #include "esp_timer.h"
 
-#include "driver/gpio.h"
 #include "esp_lcd_panel_io.h"
 #include "esp_lcd_panel_ops.h"
 #include "esp_lcd_panel_st7789.h"
@@ -44,7 +46,9 @@ LCD_ST7789::LCD_ST7789() {
         .data7_io_num = -1,
         .data_io_default_level = false,
         .max_transfer_sz = WIDTH * 40 * sizeof(uint16_t),
+        #if (ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 1, 0))
         .dma_burst_size = 0,
+        #endif
         .flags = SPICOMMON_BUSFLAG_MASTER |
                  SPICOMMON_BUSFLAG_MOSI |
                  SPICOMMON_BUSFLAG_SCLK,
